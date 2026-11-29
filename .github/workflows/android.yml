@@ -1,5 +1,5 @@
 
-name: Build JARVIS Android
+name: JARVIS Android Build
 
 on:
   workflow_dispatch:
