@@ -12,39 +12,38 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Repository laden
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Node.js installieren
+      - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 20
 
-      - name: Java installieren
+      - name: Setup Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 17
 
-      - name: Abhängigkeiten installieren
+      - name: Install dependencies
         run: npm install
 
-      - name: JARVIS vorbereiten
+      - name: Build web app
         run: npm run build
 
-      - name: Android-Projekt erstellen
-        run: npx cap add android
+      - name: Setup Android
+        run: |
+          npx cap add android || true
+          npx cap sync android
 
-      - name: Android synchronisieren
-        run: npx cap sync android
-
-      - name: APK bauen
+      - name: Build APK
         run: |
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug
 
-      - name: APK bereitstellen
+      - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: JARVIS-Android
